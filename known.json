@@ -1,0 +1,750 @@
+{
+ "wide": {"pihole": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "pi-hole": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "adguardhome": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "adguard-home": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "adguard": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "unbound": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "technitium": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "dnsmasq": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "bind9": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "coredns": "It looks up names for the network. Every device that is told to use it, by the router or by hand, can lose websites and apps until it is back.", "traefik": "It passes web visits on to other programs. Every address that goes through it stops answering.", "caddy": "It passes web visits on to other programs. Every address that goes through it stops answering.", "nginx-proxy-manager": "It passes web visits on to other programs. Every address that goes through it stops answering.", "swag": "It passes web visits on to other programs. Every address that goes through it stops answering.", "haproxy": "It passes web visits on to other programs. Every address that goes through it stops answering.", "cloudflared": "It passes web visits on to other programs. Every address that goes through it stops answering.", "wireguard": "It is the way in from outside. Devices away from home lose their way to everything here.", "wg-easy": "It is the way in from outside. Devices away from home lose their way to everything here.", "tailscale": "It is the way in from outside. Devices away from home lose their way to everything here.", "headscale": "It is the way in from outside. Devices away from home lose their way to everything here.", "netbird": "It is the way in from outside. Devices away from home lose their way to everything here.", "gluetun": "Programs that send their traffic through it lose the internet."},
+ "logos": {"claude": "claude-ai", "python-matter-server": "matter"},
+ "cloud": {
+  "anthropic.com": [
+   "Claude",
+   "The AI from Anthropic"
+  ],
+  "claude.ai": [
+   "Claude",
+   "The AI from Anthropic"
+  ],
+  "openai.com": [
+   "OpenAI",
+   "The AI behind ChatGPT"
+  ],
+  "x.ai": [
+   "Grok",
+   "The AI from xAI"
+  ],
+  "googleapis.com": [
+   "Google",
+   "Google's online services"
+  ],
+  "gmail.com": [
+   "Google",
+   "Google's online services"
+  ],
+  "accounts.google.com": [
+   "Google",
+   "Google's online services"
+  ],
+  "cloudflare.com": [
+   "Cloudflare",
+   "Looks up names and guards websites"
+  ],
+  "cloudflare-dns.com": [
+   "Cloudflare",
+   "Looks up names and guards websites"
+  ],
+  "telegram.org": [
+   "Telegram",
+   "Messages"
+  ],
+  "discord.com": [
+   "Discord",
+   "Chat"
+  ],
+  "slack.com": [
+   "Slack",
+   "Work chat"
+  ],
+  "themoviedb.org": [
+   "TMDB",
+   "Film and show details"
+  ],
+  "tmdb.org": [
+   "TMDB",
+   "Film and show details"
+  ],
+  "thetvdb.com": [
+   "TheTVDB",
+   "Show details"
+  ],
+  "plex.tv": [
+   "Plex online",
+   "Sign-in and sharing for Plex"
+  ],
+  "open-meteo.com": [
+   "Open-Meteo",
+   "Weather"
+  ],
+  "weather.gov": [
+   "US weather service",
+   "Weather"
+  ],
+  "huggingface.co": [
+   "Hugging Face",
+   "Downloads of AI models"
+  ],
+  "elevenlabs.io": [
+   "ElevenLabs",
+   "Spoken voices"
+  ],
+  "deepgram.com": [
+   "Deepgram",
+   "Turns speech into words"
+  ],
+  "steampowered.com": [
+   "Steam",
+   "Games"
+  ],
+  "spotify.com": [
+   "Spotify",
+   "Music"
+  ],
+  "youtube.com": [
+   "YouTube",
+   "Videos"
+  ],
+  "twilio.com": [
+   "Twilio",
+   "Texts and calls"
+  ],
+  "stripe.com": [
+   "Stripe",
+   "Payments"
+  ],
+  "sentry.io": [
+   "Sentry",
+   "Error reports"
+  ],
+  "supabase.co": [
+   "Supabase",
+   "Online database"
+  ],
+  "firebaseio.com": [
+   "Firebase",
+   "Online database"
+  ],
+  "amazonaws.com": [
+   "Amazon cloud",
+   "Servers and storage"
+  ],
+  "tavily.com": [
+   "Tavily",
+   "Web search for AI"
+  ],
+  "brave.com": [
+   "Brave Search",
+   "Web search"
+  ],
+  "openrouter.ai": [
+   "OpenRouter",
+   "Many AI models in one place"
+  ],
+  "api.github.com": [
+   "GitHub",
+   "Keeps code online"
+  ],
+  "ghcr.io": [
+   "GitHub",
+   "Keeps code online"
+  ],
+  "ntfy.sh": [
+   "ntfy online",
+   "Sends alerts to phones"
+  ],
+  "tailscale.com": [
+   "Tailscale",
+   "Private link between your devices"
+  ],
+  "duckdns.org": [
+   "DuckDNS",
+   "A web name for a home"
+  ],
+  "letsencrypt.org": [
+   "Let's Encrypt",
+   "Certificates"
+  ],
+  "wikipedia.org": [
+   "Wikipedia",
+   "Articles"
+  ],
+  "wikimedia.org": [
+   "Wikipedia",
+   "Articles"
+  ],
+  "lmstudio.ai": [
+   "LM Studio",
+   "AI models to run at home"
+  ],
+  "grok.com": [
+   "Grok",
+   "The AI from xAI"
+  ],
+  "claude.com": [
+   "Claude",
+   "The AI from Anthropic"
+  ],
+  "yahoo.com": [
+   "Yahoo Finance",
+   "Prices"
+  ],
+  "coingecko.com": [
+   "CoinGecko",
+   "Crypto prices"
+  ],
+  "arxiv.org": [
+   "arXiv",
+   "Research papers"
+  ]
+ },
+ "noise": [
+  "w3.org",
+  "example.com",
+  "example.org",
+  "example.net",
+  "schemas.android.com",
+  "apache.org",
+  "mozilla.org",
+  "json-schema.org",
+  "schemastore.org",
+  "python.org",
+  "pypi.org",
+  "npmjs.com",
+  "npmjs.org",
+  "crates.io",
+  "docs.rs",
+  "rust-lang.org",
+  "github.com",
+  "githubusercontent.com",
+  "gitlab.com",
+  "stackoverflow.com",
+  "jsdelivr.net",
+  "unpkg.com",
+  "cdnjs.com",
+  "freedesktop.org",
+  "kernel.org",
+  "archlinux.org",
+  "debian.org",
+  "ubuntu.com",
+  "android.com",
+  "jetbrains.org",
+  "gradle.org",
+  "maven.org",
+  "maven.google.com",
+  "opensource.org",
+  "creativecommons.org",
+  "gnu.org",
+  "schema.org",
+  "shields.io",
+  "google.com",
+  "microsoft.com",
+  "apple.com",
+  "docker.com",
+  "docker.io",
+  "xmlsoap.org",
+  "openxmlformats.org",
+  "ietf.org",
+  "iana.org",
+  "qt.io",
+  "hypr.land",
+  "khronos.org",
+  "lua.org"
+ ],
+ "service": {
+  "plex": [
+   "Plays your films and shows",
+   "film"
+  ],
+  "jellyfin": [
+   "Plays your films and shows",
+   "film"
+  ],
+  "sonarr": [
+   "Finds and files TV shows",
+   "film"
+  ],
+  "radarr": [
+   "Finds and files films",
+   "film"
+  ],
+  "prowlarr": [
+   "Keeps the list of places to search",
+   "search"
+  ],
+  "bazarr": [
+   "Finds subtitles",
+   "film"
+  ],
+  "seerr": [
+   "Where people ask for films and shows",
+   "film"
+  ],
+  "overseerr": [
+   "Where people ask for films and shows",
+   "film"
+  ],
+  "qbittorrent": [
+   "Downloads files",
+   "down"
+  ],
+  "gluetun": [
+   "Sends traffic through a VPN",
+   "shield"
+  ],
+  "unpackerr": [
+   "Unpacks finished downloads",
+   "box"
+  ],
+  "flaresolverr": [
+   "Gets past website checks",
+   "shield"
+  ],
+  "home-assistant": [
+   "Runs the smart home",
+   "home"
+  ],
+  "homeassistant": [
+   "Runs the smart home",
+   "home"
+  ],
+  "matter-server": [
+   "Talks to Matter lights and plugs",
+   "bulb"
+  ],
+  "mosquitto": [
+   "Passes messages between smart devices",
+   "chat"
+  ],
+  "zigbee2mqtt": [
+   "Talks to Zigbee devices",
+   "bulb"
+  ],
+  "pihole": [
+   "Blocks ads for the whole network",
+   "shield"
+  ],
+  "adguard": [
+   "Blocks ads for the whole network",
+   "shield"
+  ],
+  "ntfy": [
+   "Sends alerts to phones",
+   "chat"
+  ],
+  "portainer": [
+   "A web page for Docker",
+   "box"
+  ],
+  "postgres": [
+   "A database",
+   "disk"
+  ],
+  "mysql": [
+   "A database",
+   "disk"
+  ],
+  "mariadb": [
+   "A database",
+   "disk"
+  ],
+  "redis": [
+   "A fast store for short-lived data",
+   "disk"
+  ],
+  "mongo": [
+   "A database",
+   "disk"
+  ],
+  "ollama": [
+   "Runs AI models at home",
+   "bot"
+  ],
+  "litellm": [
+   "Sends AI requests to the right model",
+   "bot"
+  ],
+  "whisper": [
+   "Turns speech into words",
+   "mic"
+  ],
+  "piper": [
+   "Turns words into speech",
+   "mic"
+  ],
+  "kokoro": [
+   "Turns words into speech",
+   "mic"
+  ],
+  "searxng": [
+   "Private web search",
+   "search"
+  ],
+  "nginx": [
+   "Passes web requests along",
+   "web"
+  ],
+  "caddy": [
+   "Passes web requests along",
+   "web"
+  ],
+  "traefik": [
+   "Passes web requests along",
+   "web"
+  ],
+  "grafana": [
+   "Charts",
+   "web"
+  ],
+  "prometheus": [
+   "Keeps measurements",
+   "disk"
+  ],
+  "influxdb": [
+   "Keeps measurements",
+   "disk"
+  ],
+  "nextcloud": [
+   "Your own files online",
+   "folder"
+  ],
+  "immich": [
+   "Your photos",
+   "film"
+  ],
+  "vaultwarden": [
+   "Keeps passwords",
+   "shield"
+  ],
+  "satisfactory": [
+   "Game server",
+   "pad"
+  ],
+  "valheim": [
+   "Game server",
+   "pad"
+  ],
+  "minecraft": [
+   "Game server",
+   "pad"
+  ],
+  "ntopng": [
+   "Shows network traffic",
+   "web"
+  ],
+  "sunshine": [
+   "Streams this screen to other devices",
+   "tv"
+  ],
+  "profilarr": [
+   "Keeps film quality settings in step",
+   "film"
+  ],
+  "syncthing": [
+   "Keeps folders the same on several machines",
+   "folder"
+  ],
+  "tautulli": [
+   "Shows who watched what",
+   "film"
+  ],
+  "matter": [
+   "Talks to Matter lights and plugs",
+   "bulb"
+  ],
+  "lm-studio": [
+   "Runs AI models at home",
+   "bot"
+  ]
+ },
+ "ports": {
+  "homeassistant": 8123,
+  "home-assistant": 8123,
+  "matter-server": 5580,
+  "plex": 32400,
+  "jellyfin": 8096,
+  "wyoming-whisper": 10300,
+  "wyoming-piper": 10200,
+  "litellm": 4000,
+  "ollama": 11434,
+  "postgres": 5432,
+  "mysql": 3306,
+  "redis": 6379,
+  "mosquitto": 1883,
+  "grafana": 3000,
+  "prometheus": 9090,
+  "lm-studio": 1234,
+  "mongo": 27017,
+  "influxdb": 8086,
+  "immich": 2283,
+  "syncthing": 8384
+ },
+ "usual": {
+  "seerr": [
+   "sonarr",
+   "radarr",
+   "plex",
+   "jellyfin"
+  ],
+  "overseerr": [
+   "sonarr",
+   "radarr",
+   "plex"
+  ],
+  "jellyseerr": [
+   "sonarr",
+   "radarr",
+   "jellyfin"
+  ],
+  "sonarr": [
+   "prowlarr",
+   "qbittorrent"
+  ],
+  "radarr": [
+   "prowlarr",
+   "qbittorrent"
+  ],
+  "lidarr": [
+   "prowlarr",
+   "qbittorrent"
+  ],
+  "prowlarr": [
+   "flaresolverr"
+  ],
+  "bazarr": [
+   "sonarr",
+   "radarr"
+  ],
+  "unpackerr": [
+   "sonarr",
+   "radarr"
+  ],
+  "profilarr": [
+   "sonarr",
+   "radarr"
+  ],
+  "tautulli": [
+   "plex"
+  ],
+  "zigbee2mqtt": [
+   "mosquitto"
+  ],
+  "homeassistant": [
+   "mosquitto",
+   "matter-server",
+   "zigbee2mqtt"
+  ],
+  "grafana": [
+   "prometheus",
+   "influxdb"
+  ]
+ },
+ "joins": {
+  "service": {
+   "plex": "plex",
+   "jellyfin": "jellyfin",
+   "sonarr": "sonarr",
+   "radarr": "radarr",
+   "lidarr": "lidarr",
+   "prowlarr": "prowlarr",
+   "overseerr": "overseerr",
+   "mqtt": "mosquitto",
+   "pi_hole": "pihole",
+   "adguard": "adguardhome",
+   "portainer": "portainer",
+   "esphome": "esphome",
+   "zwave_js": "zwave-js-ui",
+   "matter": "matter-server",
+   "frigate": "frigate",
+   "ollama": "ollama",
+   "nextcloud": "nextcloud",
+   "qbittorrent": "qbittorrent",
+   "transmission": "transmission",
+   "sabnzbd": "sabnzbd",
+   "uptime_kuma": "uptime-kuma",
+   "immich": "immich",
+   "influxdb": "influxdb",
+   "music_assistant": "music-assistant-server"
+  },
+  "cloud": {
+   "met": [
+    "Met.no",
+    "The weather forecast"
+   ],
+   "openweathermap": [
+    "OpenWeather",
+    "The weather forecast"
+   ],
+   "openai_conversation": [
+    "OpenAI",
+    "The AI behind ChatGPT"
+   ],
+   "anthropic": [
+    "Claude",
+    "The AI from Anthropic"
+   ],
+   "google_generative_ai_conversation": [
+    "Google",
+    "Google's online services"
+   ],
+   "google_assistant": [
+    "Google",
+    "Google's online services"
+   ],
+   "nest": [
+    "Google",
+    "Google's online services"
+   ],
+   "alexa": [
+    "Amazon",
+    "Amazon's online services"
+   ],
+   "ring": [
+    "Ring",
+    "Doorbells and cameras, by Amazon"
+   ],
+   "spotify": [
+    "Spotify",
+    "Music"
+   ],
+   "tuya": [
+    "Tuya",
+    "Smart home devices that work through a company"
+   ],
+   "smartthings": [
+    "SmartThings",
+    "Samsung's smart home service"
+   ],
+   "cloud": [
+    "Nabu Casa",
+    "Home Assistant's own online service"
+   ],
+   "telegram_bot": [
+    "Telegram",
+    "Messages"
+   ],
+   "ecobee": [
+    "ecobee",
+    "Thermostats"
+   ]
+  },
+  "tv": [
+   "androidtv",
+   "androidtv_remote",
+   "cast",
+   "apple_tv",
+   "webostv",
+   "samsungtv",
+   "roku",
+   "braviatv",
+   "philips_js",
+   "vizio"
+  ],
+  "near": {
+   "hue": "Philips Hue",
+   "zha": "Zigbee devices",
+   "deconz": "Zigbee devices",
+   "zwave_js": "Z-Wave devices",
+   "matter": "Matter devices",
+   "thread": "Thread devices",
+   "esphome": "ESPHome devices",
+   "sonos": "Sonos",
+   "shelly": "Shelly",
+   "tplink": "TP-Link Kasa",
+   "lifx": "LIFX",
+   "wled": "WLED lights",
+   "homekit_controller": "HomeKit devices",
+   "bluetooth": "Bluetooth devices",
+   "wiz": "WiZ lights",
+   "yeelight": "Yeelight",
+   "wemo": "Wemo",
+   "lutron_caseta": "Lutron",
+   "nanoleaf": "Nanoleaf",
+   "govee_light_local": "Govee lights"
+  }
+ },
+ "colors": {
+  "media": [
+   "Films, music and TV",
+   "#d2553c"
+  ],
+  "house": [
+   "Lights and the house",
+   "#dd9a2b"
+  ],
+  "ai": [
+   "AI and assistants",
+   "#9b76cf"
+  ],
+  "net": [
+   "Network and safety",
+   "#4a8fc0"
+  ],
+  "store": [
+   "Files and backups",
+   "#b3a43c"
+  ],
+  "play": [
+   "Games",
+   "#5fae57"
+  ],
+  "desk": [
+   "Desktop and tools",
+   "#38a79b"
+  ],
+  "machine": [
+   "Machines and phones",
+   "#94897a"
+  ],
+  "cloud": [
+   "Outside your home",
+   "#6f7f92"
+  ],
+  "closed": [
+   "Closed, not looked at",
+   "#5a524a"
+  ],
+  "other": [
+   "Not sure yet",
+   "#b07f5a"
+  ]
+ },
+ "icons": {
+  "film": "media",
+  "sound": "media",
+  "home": "house",
+  "bulb": "house",
+  "bot": "ai",
+  "mic": "ai",
+  "shield": "net",
+  "down": "media",
+  "disk": "store",
+  "folder": "store",
+  "pad": "play",
+  "tv": "media",
+  "web": "net"
+ },
+ "topics": [
+  [
+   "\\b(backups?|archive|catalog of files|drive|raid|nas|storage|cleanup|files? explorer|file explorer|syncthing|nextcloud|immich|postgres|mysql|mariadb|redis|mongo|influxdb|database)\\b",
+   "store"
+  ],
+  [
+   "\\b(games?|game server|satisfactory|valheim|minecraft|steam|godot|emulator|factorio|palworld)\\b",
+   "play"
+  ],
+  [
+   "\\b(security|firewall|gate|vpn|wireguard|tailscale|funnel|proxy|dns|pihole|pi hole|adguard|ntfy|nginx|traefik|caddy|portainer|ports?|network|router|homelab|egress)\\b",
+   "net"
+  ],
+  [
+   "\\b(home ?assistant|home automation|matter|zigbee\\w*|mosquitto|esphome|lights?|presence|smart home|thermostat)\\b",
+   "house"
+  ],
+  [
+   "\\b(ai|llms?|models?|ollama|litellm|claude|grok|codex|hermes|assistant|agents?|chatbot|bots?|whisper|piper|speech|voice|lm studio|image generation|openai)\\b",
+   "ai"
+  ],
+  [
+   "\\b(tv|films?|movies?|shows?|media|plex|jellyfin|sonarr|radarr|prowlarr|bazarr|\\w*seerr|qbittorrent|unpackerr|music|audio|video|posters?|screensavers?|dolby|sunshine)\\b",
+   "media"
+  ],
+  [
+   "\\b(desktop|launcher|keyboard|kbd|fan|charge|battery|wallpapers?|idle|scenes?|hyprland|wayland|quickshell|widgets?|tablet|deskflow|wayvnc|headless|dotfiles|status|command line|cli|map|atlas)\\b",
+   "desk"
+  ]
+ ]
+}
