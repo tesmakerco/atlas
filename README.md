@@ -6,18 +6,21 @@ A map of your machines, projects and services that draws itself. It looks, guess
 
 ## Try it
 
-You need Linux, a browser, and [Rust](https://rustup.rs) 1.95 or newer with a C compiler to build it. What comes out is one program that needs nothing else.
+You need Linux on an ordinary 64-bit PC (x86_64) and a browser. It is one program that needs nothing else.
 
-    git clone https://github.com/tesmakerco/atlas
-    cd atlas
-    cargo build --release
-    ./target/release/atlas open
+    curl -LO https://github.com/tesmakerco/atlas/releases/latest/download/atlas-linux-x86_64.tar.gz
+    tar xzf atlas-linux-x86_64.tar.gz
+    ./atlas-linux-x86_64/atlas open
 
-Your browser opens with a list of what the map may look at. Tick what you want and press the button. Ctrl+C in the terminal stops it. To remove Atlas, delete the folder, and `~/.local/share/atlas`, where it keeps what it found.
+If you had the Python version, [move its data first](#if-you-had-the-python-version).
 
-Below, `atlas` means that program. Put it somewhere on your path to type it like that, for example `cp target/release/atlas ~/.local/bin/`.
+Your browser opens with a list of what the map may look at. Tick what you want and press the button. Ctrl+C in the terminal stops it. To remove Atlas, delete the folder and the download, and `~/.local/share/atlas`, where it keeps what it found.
 
-To look at your other machines too, build it with `./build.sh`. That needs two more targets, once: `rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl`. It puts a small helper for each kind of computer inside the program. The other machines need nothing installed.
+Below, `atlas` means that program. Put it somewhere on your path to type it like that, for example `cp atlas-linux-x86_64/atlas ~/.local/bin/`.
+
+It can look at your other machines too, once you say yes to them. They need nothing installed.
+
+To check the download, get `SHA256SUMS` from the [same page](https://github.com/tesmakerco/atlas/releases/latest), put it beside the file and run `sha256sum -c SHA256SUMS`.
 
 It looks for projects in your home folder and `/srv`. For anywhere else, run `atlas answer folders /path/one,/path/two`.
 
@@ -25,27 +28,37 @@ These make the map fuller when you have them, and it works without them: git, Do
 
 It has been used on Linux only. On a Mac some parts, such as open ports and background jobs, will be missing. Windows is not supported.
 
-## If you had the Python version
+## Build it yourself
 
-Atlas used to be Python. It is now one program that you build, and everything it kept still works. Stop the old one, then in its folder:
+For another kind of computer, or to change it, you need [Rust](https://rustup.rs) 1.95 or newer and a C compiler.
 
-    git pull
-    mkdir -p ~/.local/share && mv data ~/.local/share/atlas
+    git clone https://github.com/tesmakerco/atlas
+    cd atlas
     cargo build --release
     ./target/release/atlas open
 
-- **Move `data` before the first look.** It holds your answers, labels, keys and the folders you closed. If you forget, a program built in that folder still uses the `data` in it, but a copy you put somewhere else would start from nothing and look in the folders you had closed.
+To look at your other machines too, build it with `./build.sh` instead. That needs two more targets, once: `rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl`. It puts a small helper for each kind of computer inside the program.
+
+## If you had the Python version
+
+Atlas used to be Python. It is now one program, and everything it kept still works. Stop the old one, then in its folder:
+
+    mkdir -p ~/.local/share && mv data ~/.local/share/atlas
+
+Then get the download, or `git pull` and build it.
+
+- **Move `data` before the first look.** It holds your answers, labels, keys and the folders you closed. If you forget, the download starts from nothing and looks in the folders you had closed. Only a program built in that folder still uses the `data` in it.
 - Your own logos move from `page/logos` to `~/.local/share/atlas/logos`.
 - `python3 atlas.py` becomes `atlas`, with the same words after it. An agent that used `atlas.py mcp` needs the new lines under [Agents](#agents).
-- To look at your other machines, build with `./build.sh` instead. They no longer need Python.
+- Your other machines no longer need Python.
 - To stay on the last Python version: `git checkout 13d661e`.
 
 ## Setting it up with an AI agent
 
 Give your agent the address of this page and say "set this up for me". These are its steps.
 
-1. Check for Linux, Rust 1.95 or newer (`cargo --version`) and a C compiler. If Rust is missing, ask the person before you install it. Nothing needs root.
-2. Download it where the person keeps their projects: `git clone https://github.com/tesmakerco/atlas && cd atlas`. If GitHub says the page does not exist, it is private: the person has to accept the invitation first, and git has to be signed in as them. Build it with `cargo build --release`, or with `./build.sh` if they want to see other machines too (see above). The first build downloads the packages in `Cargo.lock` from crates.io. The program is `target/release/atlas`.
+1. Check for Linux on x86_64 (`uname -sm`). If an older, Python Atlas is there, move its data first (see above). Nothing needs root.
+2. Get the download and check it, as under [Try it](#try-it). The program is `atlas-linux-x86_64/atlas`. On another kind of computer, [build it](#build-it-yourself). If Rust is missing, ask the person before you install it.
 3. Take the first look: `atlas scan`. It reads this machine only, contacts nothing else, and can take a minute.
 4. Show the person the choices: `atlas access`. Everything beyond this machine (Tailscale, devices that announce themselves, other machines, the home network and logos from the internet) is off until the person says yes. Ask them which ones they want, then run `atlas access allow <id>` for those only. Do not use `allow all` unless they ask for it.
 5. Start the map and leave it running in the background: `atlas open --quiet`. It is at http://localhost:8799, on this machine only. For another port, put the number after `open`.
