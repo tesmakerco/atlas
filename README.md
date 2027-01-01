@@ -6,33 +6,53 @@ A map of your machines, projects and services that draws itself. It looks, guess
 
 ## Try it
 
-You need Linux, Python 3.11 or newer, and a browser. There is nothing else to install.
+You need Linux, a browser, and [Rust](https://rustup.rs) 1.95 or newer with a C compiler to build it. What comes out is one program that needs nothing else.
 
     git clone https://github.com/tesmakerco/atlas
     cd atlas
-    python3 atlas.py open
+    cargo build --release
+    ./target/release/atlas open
 
-Your browser opens with a list of what the map may look at. Tick what you want and press the button. Ctrl+C in the terminal stops it. To remove Atlas, delete the folder.
+Your browser opens with a list of what the map may look at. Tick what you want and press the button. Ctrl+C in the terminal stops it. To remove Atlas, delete the folder, and `~/.local/share/atlas`, where it keeps what it found.
 
-It looks for projects in your home folder and `/srv`. For anywhere else, run `python3 atlas.py answer folders /path/one,/path/two`.
+Below, `atlas` means that program. Put it somewhere on your path to type it like that, for example `cp target/release/atlas ~/.local/bin/`.
+
+To look at your other machines too, build it with `./build.sh`. That needs two more targets, once: `rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl`. It puts a small helper for each kind of computer inside the program. The other machines need nothing installed.
+
+It looks for projects in your home folder and `/srv`. For anywhere else, run `atlas answer folders /path/one,/path/two`.
 
 These make the map fuller when you have them, and it works without them: git, Docker or Podman, Tailscale, `avahi-browse` (TVs, speakers and printers), and SSH keys for your other machines.
 
 It has been used on Linux only. On a Mac some parts, such as open ports and background jobs, will be missing. Windows is not supported.
 
+## If you had the Python version
+
+Atlas used to be Python. It is now one program that you build, and everything it kept still works. Stop the old one, then in its folder:
+
+    git pull
+    mkdir -p ~/.local/share && mv data ~/.local/share/atlas
+    cargo build --release
+    ./target/release/atlas open
+
+- **Move `data` before the first look.** It holds your answers, labels, keys and the folders you closed. If you forget, a program built in that folder still uses the `data` in it, but a copy you put somewhere else would start from nothing and look in the folders you had closed.
+- Your own logos move from `page/logos` to `~/.local/share/atlas/logos`.
+- `python3 atlas.py` becomes `atlas`, with the same words after it. An agent that used `atlas.py mcp` needs the new lines under [Agents](#agents).
+- To look at your other machines, build with `./build.sh` instead. They no longer need Python.
+- To stay on the last Python version: `git checkout 13d661e`.
+
 ## Setting it up with an AI agent
 
 Give your agent the address of this page and say "set this up for me". These are its steps.
 
-1. Check for Linux and Python 3.11 or newer: `python3 --version`. There are no packages to install and nothing needs root.
-2. Download it where the person keeps their projects: `git clone https://github.com/tesmakerco/atlas && cd atlas`. If GitHub says the page does not exist, it is private: the person has to accept the invitation first, and git has to be signed in as them.
-3. Take the first look: `python3 atlas.py scan`. It reads this machine only, contacts nothing else, and can take a minute.
-4. Show the person the choices: `python3 atlas.py access`. Everything beyond this machine (Tailscale, devices that announce themselves, other machines, the home network and logos from the internet) is off until the person says yes. Ask them which ones they want, then run `python3 atlas.py access allow <id>` for those only. Do not use `allow all` unless they ask for it.
-5. Start the map and leave it running in the background: `python3 atlas.py open --quiet`. It is at http://localhost:8799, on this machine only. For another port, put the number after `open`.
+1. Check for Linux, Rust 1.95 or newer (`cargo --version`) and a C compiler. If Rust is missing, ask the person before you install it. Nothing needs root.
+2. Download it where the person keeps their projects: `git clone https://github.com/tesmakerco/atlas && cd atlas`. If GitHub says the page does not exist, it is private: the person has to accept the invitation first, and git has to be signed in as them. Build it with `cargo build --release`, or with `./build.sh` if they want to see other machines too (see above). The first build downloads the packages in `Cargo.lock` from crates.io. The program is `target/release/atlas`.
+3. Take the first look: `atlas scan`. It reads this machine only, contacts nothing else, and can take a minute.
+4. Show the person the choices: `atlas access`. Everything beyond this machine (Tailscale, devices that announce themselves, other machines, the home network and logos from the internet) is off until the person says yes. Ask them which ones they want, then run `atlas access allow <id>` for those only. Do not use `allow all` unless they ask for it.
+5. Start the map and leave it running in the background: `atlas open --quiet`. It is at http://localhost:8799, on this machine only. For another port, put the number after `open`.
 6. Check that it answers: `curl http://localhost:8799/look/home`. Then give the person the address.
-7. Go through `python3 atlas.py questions`. Answer what their files prove, with `python3 atlas.py answer <id> <value>`, and ask them about the rest.
+7. Go through `atlas questions`. Answer what their files prove, with `atlas answer <id> <value>`, and ask them about the rest.
 
-To use the map as tools afterwards, see [Agents](#agents). That changes the agent's own settings, so ask first. Everything it learns is in `data/`, which is private and is not part of the repo: never commit it or send it anywhere.
+To use the map as tools afterwards, see [Agents](#agents). That changes the agent's own settings, so ask first. Everything it learns is in its data folder, `~/.local/share/atlas`, which is private: never commit it or send it anywhere.
 
 ## What it does
 
@@ -40,7 +60,7 @@ To use the map as tools afterwards, see [Agents](#agents). That changes the agen
 - **Finds what runs**: Docker compose services, background jobs you added, open ports, and devices that announce themselves at home.
 - **Draws lines** from what the code really says: addresses, ports, container names and folders. Each line keeps the file and line number that proves it. A dashed line is a guess.
 - **Colors by purpose**: films, the house, AI, network, files, games, desktop. The first screen has the key, and clicking a color shows only those. Inside a project, color is the language of each file. Bigger means more code, or more things joined to it.
-- **Logos**: the icon in a project's own files (a web page icon, or an Android app's), the program's web page on your machine, any you put in `page/logos`, and the apps on this computer. If you tick "Logos from the internet", also a [public collection for home servers](https://github.com/homarr-labs/dashboard-icons) and the front page of online services your code mentions. The collection's list is searched here, so your project, machine and account names are never sent. Those sites do see your internet address and which logos are fetched. They are kept in `data/logos.json` and looked at again when they change. An icon you picked always wins.
+- **Logos**: the icon in a project's own files (a web page icon, or an Android app's), the program's web page on your machine, any you put in `logos` in the data folder, and the apps on this computer. If you tick "Logos from the internet", also a [public collection for home servers](https://github.com/homarr-labs/dashboard-icons) and the front page of online services your code mentions. The collection's list is searched here, so your project, machine and account names are never sent. Those sites do see your internet address and which logos are fetched. They are kept in `logos.json` in the data folder and looked at again when they change. An icon you picked always wins.
 - **Shows what is off**: failed, switched off, not changed for a month, and the same name in two places. It lists them and removes nothing.
 - **Opens code**: click a file and its text appears beside the map. A line of proof opens the file at that line.
 - **Asks** a few questions, each with its guess already in use. Skip them all and the map still works.
@@ -49,15 +69,15 @@ To use the map as tools afterwards, see [Agents](#agents). That changes the agen
 
 Click anything, then "Edit label and icon": a label, a sentence on what it is, a color, and any icon or logo. It works for things, folders and files. The real name stays below your label, search finds both, and "Put it back as it was" undoes it.
 
-    atlas.py label my-app:src/ "The new app" --icon tv --what "The one that is in use"
-    atlas.py label my-app:src/ --clear
-    atlas.py labels
+    atlas label my-app:src/ "The new app" --icon tv --what "The one that is in use"
+    atlas label my-app:src/ --clear
+    atlas labels
 
-Agents have the same as the `label` tool. Labels are kept in `data/labels.json`.
+Agents have the same as the `label` tool. Labels are kept in `labels.json` in the data folder.
 
 ## Access
 
-The first look reads this machine only. To close any folder, run `python3 atlas.py answer closed:~/folder closed`: what was read from it is dropped, and it is not opened again. That works for any folder: a project, one inside it, one above several, your whole home folder (`closed:~`), `/srv` or one you added. It closes the same folder on every machine. For a machine that is asleep, what it showed from there is dropped right away; write the folder the way the map shows it, since a link on that machine cannot be followed then. The first screen then lists every other way in you already have. All of them are off until you tick them. "Allow all" ticks everything.
+The first look reads this machine only. To close any folder, run `atlas answer closed:~/folder closed`: what was read from it is dropped, and it is not opened again. That works for any folder: a project, one inside it, one above several, your whole home folder (`closed:~`), `/srv` or one you added. It closes the same folder on every machine. For a machine that is asleep, what it showed from there is dropped right away; write the folder the way the map shows it, since a link on that machine cannot be followed then. The first screen then lists every other way in you already have. All of them are off until you tick them. "Allow all" ticks everything.
 
 - **Tailscale**: the names of your own machines and phones, from the Tailscale program on this machine.
 - **Devices that announce themselves**: asks the home network which TVs, speakers and printers are there, with `avahi-browse`.
@@ -68,11 +88,11 @@ The first look reads this machine only. To close any folder, run `python3 atlas.
 - **Any machine found later**: looks inside when your key already opens it. A machine you never signed in to is left alone.
 
 When something is blocked, the list says why and gives the command that fixes it. It never asks for a password and never uses root.
-In a terminal: `atlas.py access`, `atlas.py access allow all`. An agent can read the list but its tools cannot say yes.
+In a terminal: `atlas access`, `atlas access allow all`. An agent can read the list but its tools cannot say yes.
 
 ### Large setups
 
-With nine or more machines the first screen groups them by network, or by the first part of their names when they share one network. One of the questions changes that or turns it off. TVs, phones, cameras and similar devices are grouped too once there are many. `atlas.py access allow machines` (or `networks`) says yes to all of them at once.
+With nine or more machines the first screen groups them by network, or by the first part of their names when they share one network. One of the questions changes that or turns it off. TVs, phones, cameras and similar devices are grouped too once there are many. `atlas access allow machines` (or `networks`) says yes to all of them at once.
 
 ### Lights, plugs and other devices
 
@@ -80,17 +100,17 @@ When Home Assistant's own folder can be read, on this machine or one you allowed
 
 ### Home Assistant
 
-Sign in from the Access screen, or with `atlas.py key homeassistant <address>`, which asks for the key without showing it. `--forget` removes it.
+Sign in from the Access screen, or with `atlas key homeassistant <address>`, which asks for the key without showing it. `--forget` removes it.
 
 - Make the key as a user who is not an administrator. Home Assistant has no read-only keys, so the key itself could switch things. This program only ever reads two lists with it: `/api/components` and `/api/states`.
 - Kept: what it is joined to, how many lights, sensors, automations and so on, and which TVs already on the map it controls. The second list also holds names, people and places. Those are read, dropped at once and never saved.
-- The key is in `data/homeassistant.key`, readable only by your login. It is not encrypted. It is sent only to a home address, never follows a redirect, and is never shown on the page or to an agent through the MCP tools.
+- The key is in `homeassistant.key` in the data folder, readable only by your login. It is not encrypted. It is sent only to a home address, never follows a redirect, and is never shown on the page or to an agent through the MCP tools.
 - With a plain `http` address the key crosses your home network unencrypted, as with any app that uses one.
 - A refused key is not tried again until you enter a new one.
 
 ### Proxmox
 
-Sign in from the Access screen, or with `atlas.py key proxmox <address>`. Add one key for each cluster or separate server.
+Sign in from the Access screen, or with `atlas key proxmox <address>`. Add one key for each cluster or separate server.
 
 - The screen gives three commands that make a user with the `PVEAuditor` role, which can only look. The key's rights are checked first, and a key that could change anything is turned down.
 - Proxmox makes its own certificate, so its fingerprint is shown for you to compare before the key is sent. If the certificate changes later, the key is not sent and you are asked to sign in again.
@@ -103,9 +123,9 @@ Sign in from the Access screen, or with `atlas.py key proxmox <address>`. Add on
 
 **On this machine**, with changes:
 
-The same questions and answers work from the command line (`atlas.py` alone lists the commands) and as MCP tools:
+The same questions and answers work from the command line (`atlas` alone lists the commands) and as MCP tools:
 
-    {"mcpServers": {"atlas": {"command": "python3", "args": ["/path/to/atlas.py", "mcp"]}}}
+    {"mcpServers": {"atlas": {"command": "/path/to/atlas", "args": ["mcp"]}}}
 
 An agent can answer, name and describe things, and add lines. It cannot open a closed folder or a new machine: that takes the person.
 
@@ -117,36 +137,41 @@ An agent can answer, name and describe things, and add lines. It cannot open a c
 - It keeps file names, sizes, names of functions, and the addresses code mentions. Of the text in your files it keeps only one short sentence on what a project is, comments from compose files, descriptions of jobs, and a project's icon. No other contents are kept. A file you click is read at that moment, shown, and not saved. Anything in it that looks like a password or key is covered first, though an unusual one could slip through.
 - The page answers only on this machine. Anyone else with a login on this machine could open it too, so do not run it on a computer you share with people you would not show the map.
 
-Everything it keeps is in `data/`. Delete that folder to start again.
+Everything it keeps is in `~/.local/share/atlas`. Delete that folder to start again. To keep it somewhere else, name the folder in `ATLAS_DATA`, or make a folder called `data` beside the program.
+
+On another machine it puts its helper in a temporary folder of its own, runs it, and removes it again.
 
 ## Parts
 
 | File | Job |
 | --- | --- |
-| `probe.py` | Looks at one machine. It also runs on the machines you allowed, and it only reads |
-| `around.py` | Lists your Tailscale machines and devices on the home network |
-| `access.py` | Lists the ways in, and scans the home network when allowed |
-| `signin.py` | Signs in to Home Assistant, and keeps the key |
-| `brain.py` | Turns findings into things, lines and questions |
-| `peek.py` | Reads one file you clicked, on the machine it is on, and covers passwords and keys |
-| `read.py` | The map as text, for the terminal and for agents |
-| `logos.py` | Finds logos and keeps them fresh |
-| `labels.py` | Keeps your own labels and icons |
-| `known.json` | What common services and websites are |
-| `atlas.py` | Commands, the local page, and the agent tools |
-| `page/` | The map |
-| `tests/` | Checks that the promises above are kept |
+| `look/src/probe.rs` | Looks at one machine. It also runs on the machines you allowed, and it only reads |
+| `look/src/peek.rs` | Reads one file you clicked, on the machine it is on, and covers passwords and keys |
+| `look/src/icon.rs`, `web.rs`, `util.rs` | Icons, web addresses, and small things the others share |
+| `atlas/src/core.rs` | The scan, your answers, and how another machine is visited |
+| `atlas/src/around.rs` | Lists your Tailscale machines and devices on the home network |
+| `atlas/src/access.rs` | Lists the ways in, and scans the home network when allowed |
+| `atlas/src/signin.rs` | Signs in to Home Assistant and Proxmox, and keeps the keys |
+| `atlas/src/brain.rs` | Turns findings into things, lines and questions |
+| `atlas/src/read.rs` | The map as text, for the terminal and for agents |
+| `atlas/src/logos.rs` | Finds logos and keeps them fresh |
+| `atlas/src/labels.rs` | Keeps your own labels and icons |
+| `atlas/src/serve.rs`, `http.rs`, `net.rs` | The local page, the agent tools, and the connections they use |
+| `atlas/src/main.rs` | Commands |
+| `atlas/known.json` | What common services and websites are |
+| `atlas/page/` | The map |
+| `look/tests/`, `atlas/tests/` | Check that the promises above are kept |
 
 ## Make it better
 
-Ideas, fixes and forks are welcome. It is plain Python and JavaScript with no build step: change a file and run it again. Two easy places to start:
+Ideas, fixes and forks are welcome. It is Rust, and plain JavaScript for the page, which is built into the program: change a file, build, and run it again. Two easy places to start:
 
-- `known.json` says what common services and websites are. Add the ones you run.
-- `probe.py` finds things. It and `peek.py` are the parts that run on other machines, and they must only ever read.
+- `atlas/known.json` says what common services and websites are. Add the ones you run.
+- `look/src/probe.rs` finds things. It and `peek.rs` beside it are the parts that run on other machines, and they must only ever read.
 
-Run the tests before you send a change: `python3 -m unittest discover tests`. They need nothing installed and stay off the internet.
+Run the tests before you send a change: `cargo test --release`. They stay off the internet once the packages are there.
 
-When you report a problem, please leave out `data/`: it holds your own map. Pictures of your map show the names of your machines and projects too.
+When you report a problem, please leave out the data folder: it holds your own map. Pictures of your map show the names of your machines and projects too.
 
 Atlas is not connected to the makers of the programs it shows. Their names and logos belong to them.
 

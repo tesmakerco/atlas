@@ -1,0 +1,25 @@
+[package]
+name = "atlas"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.95"
+
+[dependencies]
+atlas-look = { version = "3.0.0", path = "../look" }
+base64 = "0.23.1"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+getrandom = "0.4.4"
+html-escape = "0.3.1"
+include_dir = "0.7.4"
+indexmap = { version = "2.15.0", features = ["serde"] }
+libc = "0.2.192"
+parking_lot = "0.13.0"
+rpassword = "8.0.0"
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8.5"
+serde_json = { version = "1.0.158", features = ["preserve_order"] }
+sha2 = "0.11.3"
+webpki-roots = "1.0.12"
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
