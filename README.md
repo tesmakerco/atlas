@@ -43,11 +43,13 @@ To look at your other machines too, build it with `./build.sh` instead. That nee
 
 Atlas used to be Python. It is now one program, and everything it kept still works. Stop the old one, then in its folder:
 
-    mkdir -p ~/.local/share && mv data ~/.local/share/atlas
+    mkdir -p ~/.local/share && mv -T data ~/.local/share/atlas
+
+If that says the folder is not empty, the new Atlas has already run and made its own. Rename that one, then run the line again.
 
 Then get the download, or `git pull` and build it.
 
-- **Move `data` before the first look.** It holds your answers, labels, keys and the folders you closed. If you forget, the download starts from nothing and looks in the folders you had closed. Only a program built in that folder still uses the `data` in it.
+- **Move `data` before the first look.** It holds your answers, labels, keys and the folders you closed. If you forget, the download starts from nothing and looks in the folders you had closed. Only a program built in that folder uses the `data` in it, and only until `~/.local/share/atlas` exists.
 - Your own logos move from `page/logos` to `~/.local/share/atlas/logos`.
 - `python3 atlas.py` becomes `atlas`, with the same words after it. An agent that used `atlas.py mcp` needs the new lines under [Agents](#agents).
 - Your other machines no longer need Python.
@@ -69,7 +71,7 @@ To use the map as tools afterwards, see [Agents](#agents). That changes the agen
 
 ## What it does
 
-- **Finds** projects by their own marks (a git folder, a package file, a compose file), in whatever folders you use. It skips system files, tools, caches, copies and backups.
+- **Finds** projects by their own marks (a git folder, a package file, a compose file), in whatever folders you use. It skips system files, tools and caches. It also skips backups and old copies: a project without git whose name, or a folder it is in, looks like one (`shop-old`, `backups`, `archive`), and such folders inside a project without git. To include one, name it: `atlas answer folders ~/backups`. A script that a background job runs is read wherever it is, unless you closed the folder or its name looks private.
 - **Finds what runs**: Docker compose services, background jobs you added, open ports, and devices that announce themselves at home.
 - **Draws lines** from what the code really says: addresses, ports, container names and folders. Each line keeps the file and line number that proves it. A dashed line is a guess.
 - **Colors by purpose**: films, the house, AI, network, files, games, desktop. The first screen has the key, and clicking a color shows only those. Inside a project, color is the language of each file. Bigger means more code, or more things joined to it.
@@ -126,7 +128,7 @@ Sign in from the Access screen, or with `atlas key homeassistant <address>`, whi
 Sign in from the Access screen, or with `atlas key proxmox <address>`. Add one key for each cluster or separate server.
 
 - The screen gives three commands that make a user with the `PVEAuditor` role, which can only look. The key's rights are checked first, and a key that could change anything is turned down.
-- Proxmox makes its own certificate, so its fingerprint is shown for you to compare before the key is sent. If the certificate changes later, the key is not sent and you are asked to sign in again.
+- Proxmox usually makes its own certificate. Then its fingerprint is shown for you to compare before the key is sent. A certificate this machine already trusts for that address is accepted without asking, as in a browser. If a certificate you compared changes later, the key is not sent and you are asked to sign in again.
 - Read: `/access/permissions` and `/cluster/resources`. Kept: the names, numbers, server and on or off state of servers, virtual machines and containers. Templates, storage, tags and pools are left out.
 - A virtual machine that was already on the map moves inside its server when the names match.
 
@@ -182,7 +184,7 @@ Ideas, fixes and forks are welcome. It is Rust, and plain JavaScript for the pag
 - `atlas/known.json` says what common services and websites are. Add the ones you run.
 - `look/src/probe.rs` finds things. It and `peek.rs` beside it are the parts that run on other machines, and they must only ever read.
 
-Run the tests before you send a change: `cargo test --release`. They stay off the internet once the packages are there.
+Run the tests before you send a change: `./build.sh` once, so that the helpers are there to test, then `cargo test --release`. They stay off the internet once the packages are there.
 
 When you report a problem, please leave out the data folder: it holds your own map. Pictures of your map show the names of your machines and projects too.
 

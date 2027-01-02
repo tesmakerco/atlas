@@ -22,7 +22,7 @@ pub fn now() -> String { chrono::Local::now().format("%Y-%m-%dT%H:%M%:z").to_str
 pub fn folder(d: &Path) { use std::os::unix::fs::DirBuilderExt; let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(d); }
 
 /// Runs the small helper on another machine: sends it along, runs it, and takes it away again. Gives back what it said, or why not.
-/// The script has no quotes and no backslashes in it, so that every kind of shell reads it the same way.
+/// The script has no single quotes and no backslashes in it, so that every kind of shell reads it the same way.
 const SCRIPT: &str = r#"case $(uname -s)-$(uname -m) in Linux-x86_64) n=1;; Linux-aarch64) n=2;; *) echo no helper for $(uname -s) $(uname -m) >&2; exit 3;; esac; umask 077; t=; for d in "${XDG_RUNTIME_DIR:-/tmp}" /tmp /dev/shm "$HOME"; do t=$(mktemp -d "$d/atlas.XXXXXX" 2>/dev/null) || continue; echo : > "$t/ok"; chmod 700 "$t/ok"; "$t/ok" 2>/dev/null && break; rm -rf "$t"; t=; done; [ -n "$t" ] || { echo no folder to run in >&2; exit 4; }; bye() { rm -rf "$t"; }; trap bye EXIT; trap "exit 5" HUP INT TERM; if [ $n = 1 ]; then head -c SIZE | gzip -dc > "$t/look"; cat > /dev/null; else tail -c +NEXT | gzip -dc > "$t/look"; fi; chmod 700 "$t/look"; "$t/look" call "$1""#;
 pub fn reach(ssh: &[String], args: &[&str], secs: u64) -> Result<String, String> {
     if HELPERS.iter().all(|h| h.is_empty()) { return Err("built without the helper".into()); }

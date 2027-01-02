@@ -103,6 +103,12 @@ impl Home {
     pub fn slurp(&self, p: &str) -> String { if !self.may(p) || !std::fs::metadata(p).is_ok_and(|m| m.is_file() && m.len() <= 300_000) { return String::new(); } std::fs::read(p).ok().and_then(|b| String::from_utf8(b).ok()).map_or(String::new(), unix_lines) }
     pub fn raw(&self, p: &str) -> Vec<u8> { if self.may(p) { std::fs::read(p).unwrap_or_default() } else { vec![] } }
 
+    /// Does its name, or that of a folder it is in, look like a backup or an old copy? Not when the owner named that folder, or one in it, as a place to look, or opened it.
+    fn aged(&self, p: &str) -> bool {
+        let (mut d, l) = match p.strip_prefix(&format!("{}/", self.home)) { Some(r) => (self.home.clone(), r), None => (String::new(), p) };
+        for x in l.split('/').filter(|x| !x.is_empty()) { d = format!("{d}/{x}"); if OLD.is(x) && !self.opened.contains(&low(x)) && !self.opened.contains(&low(&self.short(&d))) && !self.roots.iter().any(|r| within(r, &d)) { return true; } } false
+    }
+
     // ---- projects
     /// Every folder that is a project by its own marks.
     fn hunt(&self, d: &str, deep: u8, out: &mut IndexMap<String, bool>) {
@@ -122,7 +128,7 @@ impl Home {
         // folders that only hold what a service keeps: a compose file mounts them, or they carry the name of its container
         let (mut called, mut mounts) = (HashSet::new(), vec![]);
         for (p, git) in &got {
-            if self.shut(p).is_some() || !git && OLD.is(base(p)) { continue; }
+            if self.shut(p).is_some() || !git && self.aged(p) { continue; }
             for e in ls(p) { if has(COMPOSE, &e.name.to_lowercase()) { for (k, v) in self.compose(&e.path).o("services") { called.insert(k.to_lowercase()); called.insert(v.get("called").map_or(k.as_str(), st).to_lowercase()); mounts.extend(v.strs("mounts").iter().map(|m| norm(&join(p, &expand(m))))); } } }
         }
         let mut homes: IndexMap<String, usize> = IndexMap::new(); for p in got.keys() { *homes.entry(dir(p).into()).or_default() += 1; } // a folder that holds several projects: what else is in it is likely one too
@@ -144,7 +150,7 @@ impl Home {
     }
     fn walk(&self, top: &str, at: &str, fs: &mut Vec<String>) {
         let d = if at.is_empty() { top.to_string() } else { format!("{top}/{at}") }; let mut ds = vec![]; let Ok(r) = std::fs::read_dir(&d) else { return };
-        for e in r.flatten() { let Ok(n) = e.file_name().into_string() else { continue }; if n.starts_with('.') { continue; } let full = format!("{d}/{n}"); if is_dir(&full) { if !has(SKIP, &n.to_lowercase()) && !self.inside(&d, &format!("{n}/")) { ds.push(n); } } else { fs.push(if at.is_empty() { n } else { format!("{at}/{n}") }); } }
+        for e in r.flatten() { let Ok(n) = e.file_name().into_string() else { continue }; if n.starts_with('.') { continue; } let full = format!("{d}/{n}"); if is_dir(&full) { if !has(SKIP, &n.to_lowercase()) && !self.inside(&d, &format!("{n}/")) && !self.aged(&full) { ds.push(n); } } else { fs.push(if at.is_empty() { n } else { format!("{at}/{n}") }); } }
         ds.sort(); for n in ds { if fs.len() > 4000 { return; } if !is_link(&format!("{d}/{n}")) { self.walk(top, &if at.is_empty() { n } else { format!("{at}/{n}") }, fs); } }
     }
     /// What it says about itself, and in which file.
@@ -183,7 +189,7 @@ impl Home {
     }
     fn project(&self, p: &str, mut git: bool) -> Value {
         let mut o = json!({"path": self.short(p), "git": git}); if let Some(w) = self.shut(p) { o["shut"] = json!(w); return o; }
-        if !git && OLD.is(base(p)) { o["shut"] = json!("it looks like a backup or an old copy"); o["old"] = json!(true); return o; }
+        if !git && self.aged(p) { o["shut"] = json!("it looks like a backup or an old copy"); o["old"] = json!(true); return o; }
         if git { let kept = self.gitdir(p); git = self.open(&kept); if git { o["from"] = json!([self.short(&kept)]); } else { o["git"] = json!(false); } } // a second copy of a closed project keeps its history there
         if git {
             let g = |a: &[&str]| self.git(p, a).trim().to_string();
