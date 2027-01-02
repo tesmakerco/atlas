@@ -60,12 +60,12 @@ pub fn sum(c: &[Value], e: &[Value], tvs: &[String]) -> Value {
     let mut j: Vec<&str> = c.iter().filter_map(|c| c.as_str()).filter(|c| rx!(r"\A[a-z0-9_]+(\.[a-z0-9_]+)?\z").is(c)).map(|c| c.split('.').next().unwrap()).collect(); j.sort(); j.dedup(); let mut t: Vec<&String> = tvs.iter().filter(|t| names.contains(&norm(t))).collect(); t.sort(); json!({"joins": j, "count": n, "tvs": t})
 }
 
-// ---- Proxmox. It makes its own certificate, so the person checks its fingerprint once and it is held to that
+// ---- Proxmox. The person checks the fingerprint of its certificate once, also when this machine trusts it already, and it is held to that
 enum Pve { Bad(Bad), New(String) }
 impl<T: Into<Bad>> From<T> for Pve { fn from(e: T) -> Pve { Pve::Bad(e.into()) } }
 fn pve(url: &str, path: &str, key: &str, pin: &str, near: Near) -> Result<Value, Pve> {
-    let u = Url::read(url).ok_or(Bad::Odd)?; let mut any = !pin.is_empty(); let mut s = match net::tls(dial(&u, near)?, &u.host, any) { Err(e) if net::cert(&e) => { any = true; net::tls(dial(&u, near)?, &u.host, true)? } r => r? };
-    if any { let f = net::fingerprint(&s); if f != pin { return Err(Pve::New(f)); } } // nothing is sent until the certificate is the one the person agreed to
+    let u = Url::read(url).ok_or(Bad::Odd)?; let mut s = net::tls(dial(&u, near)?, &u.host, true)?;
+    let f = net::fingerprint(&s); if pin.is_empty() || f != pin { return Err(Pve::New(f)); } // nothing is sent until the certificate is the one the person agreed to
     let k = format!("PVEAPIToken={key}"); let a = web::talk(&mut s, "GET", &web::host_line(&u), &format!("/api2/json{path}"), &[("Authorization", &k)], None, BIG)?; if a.status != 200 { return Err(Bad::Code(a.status).into()); } if a.body.len() > BIG { return Err(Bad::Odd.into()); }
     serde_json::from_slice::<Value>(&a.body).ok().and_then(|mut v| v.get_mut("data").map(Value::take)).ok_or_else(|| Bad::Odd.into())
 }

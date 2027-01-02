@@ -71,7 +71,7 @@ To use the map as tools afterwards, see [Agents](#agents). That changes the agen
 
 ## What it does
 
-- **Finds** projects by their own marks (a git folder, a package file, a compose file), in whatever folders you use. It skips system files, tools and caches. It also skips backups and old copies: a project without git whose name, or a folder it is in, looks like one (`shop-old`, `backups`, `archive`), and such folders inside a project without git. To include one, name it: `atlas answer folders ~/backups`. A script that a background job runs is read wherever it is, unless you closed the folder or its name looks private.
+- **Finds** projects by their own marks (a git folder, a package file, a compose file), in whatever folders you use. It skips system files, tools and caches. It also skips backups and old copies: a project without git whose name, or a folder it is in, looks like one (`shop-old`, `backups`, `archive`), and such folders inside a project without git. A project with its own git folder is still read, with everything in it, also inside `backups`. To include one that was skipped, name it: `atlas answer folders ~/backups`. A script that a background job runs is read wherever it is, unless you closed the folder or its name looks private.
 - **Finds what runs**: Docker compose services, background jobs you added, open ports, and devices that announce themselves at home.
 - **Draws lines** from what the code really says: addresses, ports, container names and folders. Each line keeps the file and line number that proves it. A dashed line is a guess.
 - **Colors by purpose**: films, the house, AI, network, files, games, desktop. The first screen has the key, and clicking a color shows only those. Inside a project, color is the language of each file. Bigger means more code, or more things joined to it.
@@ -128,7 +128,7 @@ Sign in from the Access screen, or with `atlas key homeassistant <address>`, whi
 Sign in from the Access screen, or with `atlas key proxmox <address>`. Add one key for each cluster or separate server.
 
 - The screen gives three commands that make a user with the `PVEAuditor` role, which can only look. The key's rights are checked first, and a key that could change anything is turned down.
-- Proxmox usually makes its own certificate. Then its fingerprint is shown for you to compare before the key is sent. A certificate this machine already trusts for that address is accepted without asking, as in a browser. If a certificate you compared changes later, the key is not sent and you are asked to sign in again.
+- The fingerprint of Proxmox's certificate is shown for you to compare before the key is sent, also when this machine already trusts the certificate. If the certificate changes later, the key is not sent and you are asked to sign in again.
 - Read: `/access/permissions` and `/cluster/resources`. Kept: the names, numbers, server and on or off state of servers, virtual machines and containers. Templates, storage, tags and pools are left out.
 - A virtual machine that was already on the map moves inside its server when the names match.
 
